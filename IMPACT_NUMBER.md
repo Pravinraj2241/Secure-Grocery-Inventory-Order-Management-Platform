@@ -1,0 +1,1 @@
+Impact Number: 70/100
