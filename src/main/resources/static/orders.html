@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Orders &amp; Billing · Grocery Management System</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <main class="main">
+      <div class="page-header">
+        <div>
+          <h1>Orders &amp; Billing</h1>
+          <p>Create new orders, track status, and generate customer invoices.</p>
+        </div>
+        <button class="btn btn-primary" onclick="openOrderModal()">+ New order</button>
+      </div>
+
+      <div class="card">
+        <h2>All orders</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Order #</th>
+              <th>Customer</th>
+              <th>Date</th>
+              <th class="num">Total</th>
+              <th>Status</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="ordersBody"></tbody>
+        </table>
+        <div id="ordersEmpty" class="empty-state">
+          <div class="stamp-lg">＋</div>
+          No orders yet. Create your first order to generate a bill.
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- New order modal -->
+  <div class="modal-backdrop" id="orderModalBackdrop">
+    <div class="modal" style="max-width:560px;">
+      <div class="modal-header">
+        <h3>New order</h3>
+        <button class="modal-close" onclick="closeOrderModal()">&times;</button>
+      </div>
+      <form id="orderForm">
+        <label for="orderCustomer">Customer</label>
+        <select id="orderCustomer" required></select>
+
+        <label>Items</label>
+        <div class="order-items-list" id="orderItemsList"></div>
+        <button type="button" class="btn btn-outline btn-sm" onclick="addOrderItemRow()">+ Add item</button>
+
+        <div class="modal-footer" style="justify-content:space-between; align-items:center;">
+          <div>Estimated total: <strong class="mono" id="orderEstimatedTotal">₹0.00</strong></div>
+          <div style="display:flex; gap:8px;">
+            <button type="button" class="btn btn-outline" onclick="closeOrderModal()">Cancel</button>
+            <button type="submit" class="btn btn-primary">Create order</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Invoice modal -->
+  <div class="modal-backdrop" id="invoiceModalBackdrop">
+    <div class="modal" style="max-width:520px;">
+      <div class="modal-header">
+        <h3>Invoice</h3>
+        <button class="modal-close" onclick="closeInvoiceModal()">&times;</button>
+      </div>
+      <div class="invoice-box" id="invoiceContent">Loading...</div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline" onclick="printInvoice()">Print</button>
+        <button type="button" class="btn btn-primary" onclick="closeInvoiceModal()">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast"></div>
+
+  <script src="/js/common.js"></script>
+  <script src="/js/orders.js"></script>
+</body>
+</html>
